@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskFlow — мои задачи</title><link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"></head><body>
+<div class="layout"><aside class="sidebar"><a class="brand" href="/"> <b>T</b> TaskFlow</a><p class="caption">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+<button class="nav active" data-filter="all">▦ Все задачи</button><button class="nav" data-filter="todo">○ К выполнению</button>
+<button class="nav" data-filter="in_progress">◷ В работе</button><button class="nav" data-filter="done">✓ Завершённые</button>
+<div class="tip"><b>Маленькие шаги — большие результаты</b><p>Добавляй задачи и отмечай прогресс каждый день.</p></div>
+<small>Учебный проект · Frontend · Backend · SQLite</small></aside>
+<main><header><div><span class="caption">МОЁ ПРОСТРАНСТВО</span><h1>Мои задачи</h1></div><button class="primary" id="open">＋ Новая задача</button></header>
+<section class="stats"><article><span>Всего задач</span><b id="total">0</b><small>В вашем списке</small></article><article><span>К выполнению</span><b id="todo">0</b><small>Ждут начала</small></article>
+<article><span>В работе</span><b id="progress">0</b><small>Уже выполняются</small></article><article><span>Завершено</span><b id="done">0</b><small>Отличная работа!</small></article></section>
+<section class="panel"><div class="panel-head"><div><h2>Список задач</h2><p>Планируй, выполняй, достигай.</p></div><input id="search" placeholder="⌕ Поиск задач…"></div>
+<div class="filters"><div><button class="pill selected" data-filter="all">Все</button><button class="pill" data-filter="todo">К выполнению</button>
+<button class="pill" data-filter="in_progress">В работе</button><button class="pill" data-filter="done">Готово</button></div><small id="count">0 задач</small></div>
+<div id="tasks" aria-live="polite"></div></section><footer>TaskFlow · Учебный проект для демонстрации full-stack разработки</footer></main></div>
+<div class="overlay" id="modal" hidden><section class="dialog"><div class="dialog-head"><div><span class="caption">НОВАЯ ЗАПИСЬ</span><h2>Создать задачу</h2></div><button id="close" class="x">×</button></div>
+<form id="form"><label>Название задачи<input name="title" maxlength="120" required placeholder="Например, подготовить презентацию"></label>
+<label>Описание<textarea name="description" rows="3" maxlength="2000" placeholder="Добавь детали…"></textarea></label><div class="two">
+<label>Приоритет<select name="priority"><option value="low">Низкий</option><option value="medium" selected>Средний</option><option value="high">Высокий</option></select></label>
+<label>Статус<select name="status"><option value="todo">К выполнению</option><option value="in_progress">В работе</option><option value="done">Завершено</option></select></label></div>
+<label>Срок выполнения<input name="due_date" type="date"></label><p id="error" class="error"></p><div class="actions"><button type="button" class="secondary" id="cancel">Отмена</button><button class="primary">Сохранить задачу</button></div></form></section></div>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script></body></html>

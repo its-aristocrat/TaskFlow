@@ -1,86 +1,74 @@
-# TaskFlow — Full-stack Task Manager
+# TaskFlow — приложение для управления задачами
 
-Учебное веб-приложение для демонстрации Frontend, Backend, Database и Git/GitHub.
+**Учебный full-stack проект** на Python, Flask и SQLite.
 
-## Возможности
-- CRUD задач: создание, просмотр, изменение статуса и удаление.
-- Статусы: к выполнению, в работе, завершено.
-- Приоритеты, срок выполнения, поиск.
-- Статистика по задачам и адаптивный интерфейс.
+## О проекте
+
+TaskFlow — веб-приложение для организации личных задач. Серверная часть обрабатывает запросы приложения, а данные сохраняются в базе SQLite. Интерфейс открывается в браузере.
 
 ## Технологии
-- Frontend: HTML5, CSS3, JavaScript, Fetch API.
-- Backend: Python 3, Flask, REST API.
-- Database: SQLite, SQL.
-- Version control: Git, GitHub.
 
-## Запуск (Windows 10/11)
-1. Установи Python 3.10+.
-2. Открой PowerShell в папке проекта.
-3. Создай окружение и установи зависимости:
+- **Frontend:** HTML, CSS и JavaScript (интерфейс в браузере).
+- **Backend:** Python и Flask.
+- **Database:** SQLite.
+- **Version control:** Git.
+- **Repository:** [its-aristocrat/TaskFlow](https://github.com/its-aristocrat/TaskFlow).
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
+## Запуск в Windows PowerShell
 
-4. Запусти сервер:
+Откройте PowerShell в папке проекта и выполните:
 
 ```powershell
-python app.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
 ```
 
-5. Открой http://127.0.0.1:5000
+Откройте в браузере:
 
-SQLite-файл `taskflow.db` создаётся автоматически. Он исключён из Git.
+`http://127.0.0.1:5000`
 
-## REST API
-| Метод | URL | Назначение |
-|---|---|---|
-| GET | `/api/tasks` | Список задач; фильтры `status`, `search` |
-| POST | `/api/tasks` | Создать задачу |
-| PATCH | `/api/tasks/<id>` | Изменить поля задачи |
-| DELETE | `/api/tasks/<id>` | Удалить задачу |
-| GET | `/api/stats` | Статистика |
+Чтобы остановить локальный сервер, нажмите `Ctrl+C` в окне PowerShell.
 
-## Структура
-```text
-taskflow_fullstack/
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── templates/index.html
-├── static/app.js
-├── static/styles.css
-└── tests/test_api.py
+## Структура проекта
+
+Основные части проекта:
+
+- `app.py` — точка запуска Flask-приложения.
+- `requirements.txt` — список Python-зависимостей.
+- `templates/` — HTML-шаблоны интерфейса (если присутствуют в текущей версии проекта).
+- `static/` — статические файлы CSS, JavaScript и изображения (если присутствуют).
+- `.gitignore` — исключения для Git, в том числе виртуальное окружение и локальные файлы.
+
+## Работа с Git
+
+Посмотреть состояние рабочей копии:
+
+```powershell
+git status
 ```
 
-## Публикация на GitHub
-Создай пустой репозиторий на https://github.com/new с именем `taskflow-fullstack`. Не добавляй туда README или .gitignore (они уже есть в проекте). В терминале из папки проекта выполни:
+Сохранить изменения:
 
-```bash
-git init
+```powershell
 git add .
-git commit -m "Initial commit: TaskFlow full-stack app"
-git branch -M main
-git remote add origin https://github.com/ТВОЙ-ЛОГИН/taskflow-fullstack.git
-git push -u origin main
+git commit -m "Describe your change"
+git push
 ```
 
-Подставь свой GitHub-логин вместо `ТВОЙ-ЛОГИН`.
+## Безопасность и публикация
 
-Для следующих реальных изменений используй отдельные коммиты, например `Add task CRUD API`, `Build responsive dashboard`, `Add API tests`. Не имитируй историю коммитов: фиксируй реальные изменения.
+- Не публикуйте пароли, токены и секретные ключи.
+- Не добавляйте `.venv/`, `.env` и локальные файлы базы данных в репозиторий.
+- Перед публикацией убедитесь, что `.gitignore` содержит нужные исключения.
+- Для реального размещения в интернете нужно отдельно настроить секретный ключ, HTTPS, сервер запуска и постоянное хранилище базы данных.
 
-## Тесты
-```bash
-python -m pip install pytest
-python -m pytest -q
-```
+## Проверка перед сдачей
 
-## Что рассказать при защите
-Frontend отображает интерфейс и отправляет HTTP-запросы через Fetch API. Backend на Flask принимает запросы, валидирует данные и возвращает JSON. SQLite хранит задачи между перезапусками. REST API реализует CRUD. Git фиксирует версии проекта, GitHub хранит удалённый репозиторий и историю изменений.
+1. Запустить приложение и убедиться, что главная страница открывается.
+2. Создать тестовую задачу, изменить её и удалить или отметить выполненной — в соответствии с возможностями интерфейса.
+3. Перезапустить приложение и проверить, сохраняются ли данные.
+4. Проверить `git status` и убедиться, что нет незакоммиченных изменений.
+5. Открыть GitHub-репозиторий и проверить наличие исходных файлов.
 
-## Ограничения
-Это локальная учебная версия без регистрации пользователей и production-развёртывания. Для реального многопользовательского сервиса потребуются аутентификация, CSRF-защита, миграции БД и production-сервер.
+> Примечание: README описывает подтверждённый базовый стек и запуск проекта. Конкретный перечень функций и результаты автоматических тестов следует указывать только после проверки текущего кода.
